@@ -1,0 +1,26 @@
+{
+  "description": "Character states and trust for Night Drip. Used by script / future systems.",
+  "characters": {
+    "sophia": {
+      "display_name": "Sophia",
+      "trust": 0,
+      "romantic": true,
+      "arc_appearances": 3,
+      "outcomes": ["improvement", "neutral", "worse"],
+      "keywords": ["art", "freelance", "studio", "design"]
+    },
+    "leo": {
+      "display_name": "Leo",
+      "trust": 0,
+      "romantic": true,
+      "arc_appearances": 3,
+      "outcomes": ["improvement", "neutral", "worse"],
+      "keywords": ["work", "coffee", "night"]
+    },
+    "boss": {
+      "display_name": "Boss",
+      "trust": 0,
+      "romantic": false
+    }
+  }
+}

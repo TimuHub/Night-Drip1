@@ -1,0 +1,13 @@
+{
+  "description": "Cafe visual modifiers. Flags control which overlays/posters/objects show.",
+  "base_layers": ["cafe_morning", "cafe_day", "cafe_evening", "cafe_night"],
+  "modifiers": {
+    "poster_barista_wanted": false,
+    "poster_artist_work": false,
+    "flowers_sophia": false,
+    "empty_frame": false,
+    "dark_silhouette_window": false,
+    "broken_mug": false
+  },
+  "notes": "In Ren'Py use persistent or default vars, e.g. persistent.poster_barista_wanted, and composite/conditionals in scene."
+}

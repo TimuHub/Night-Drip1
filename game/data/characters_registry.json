@@ -1,0 +1,93 @@
+{
+  "description": "Справочник персонажей Night Drip. Масштаб: десятки персонажей, сотни вариантов диалогов.",
+  "characters": {
+    "sophia": {
+      "display_name": "Sophia",
+      "trust_min": 0,
+      "trust_max": 100,
+      "romantic": true,
+      "arc_stages": 3,
+      "outcomes": ["improvement", "neutral", "worse"],
+      "keywords": ["art", "freelance", "studio", "design", "рисовать"],
+      "stalking_flags": ["sophia_art", "sophia_studio"],
+      "emotions": ["neutral", "happy", "sad", "angry", "surprised", "embarrassed", "hopeful", "tired"],
+      "schedule": ["morning", "day"],
+      "unlock_condition": null
+    },
+    "leo": {
+      "display_name": "Leo",
+      "trust_min": 0,
+      "trust_max": 100,
+      "romantic": true,
+      "arc_stages": 3,
+      "outcomes": ["improvement", "neutral", "worse"],
+      "keywords": ["work", "coffee", "night", "sleep", "бессонница"],
+      "stalking_flags": ["leo_work", "leo_sleep"],
+      "emotions": ["neutral", "worried", "happy", "sad", "angry", "surprised"],
+      "schedule": ["evening", "night"],
+      "unlock_condition": null
+    },
+    "student_debt": {
+      "display_name": "Студент",
+      "romantic": false,
+      "arc_stages": 2,
+      "outcomes": ["improvement", "worse"],
+      "keywords": ["долг", "сессия", "деньги", "подработка"],
+      "stalking_flags": ["student_debt"],
+      "emotions": ["neutral", "worried", "happy"],
+      "schedule": ["morning"],
+      "cafe_effect_improvement": "poster_barista_wanted",
+      "cafe_effect_worse": "silhouette_at_window"
+    },
+    "artist": {
+      "display_name": "Художник",
+      "romantic": false,
+      "arc_stages": 2,
+      "outcomes": ["improvement", "worse"],
+      "keywords": ["рисовать", "арт", "постер"],
+      "stalking_flags": ["artist_doubt"],
+      "emotions": ["neutral", "happy", "sad"],
+      "schedule": ["day"],
+      "cafe_effect_improvement": "artist_work_on_wall",
+      "cafe_effect_worse": "empty_frame"
+    },
+    "runaway": {
+      "display_name": "???",
+      "romantic": false,
+      "arc_stages": 2,
+      "outcomes": ["improvement", "worse"],
+      "keywords": ["муж", "побег", "безопасность"],
+      "stalking_flags": ["runaway_husband"],
+      "emotions": ["neutral", "worried", "relieved"],
+      "schedule": ["evening", "night"]
+    },
+    "old_man": {
+      "display_name": "Пожилой человек",
+      "romantic": false,
+      "arc_stages": 2,
+      "outcomes": ["improvement", "neutral"],
+      "keywords": ["некролог", "газета", "прошлое"],
+      "stalking_flags": ["old_man_wife"],
+      "emotions": ["neutral", "sad", "peaceful"],
+      "schedule": ["morning"]
+    },
+    "influencer": {
+      "display_name": "Инфлюенсер",
+      "romantic": false,
+      "arc_stages": 2,
+      "outcomes": ["improvement", "worse"],
+      "keywords": ["депрессия", "сторис", "выгорание"],
+      "stalking_flags": ["influencer_depression"],
+      "emotions": ["neutral", "happy", "sad"],
+      "schedule": ["day", "evening"]
+    },
+    "boss": {
+      "display_name": "Boss",
+      "romantic": false,
+      "arc_stages": 0,
+      "outcomes": [],
+      "keywords": [],
+      "schedule": []
+    }
+  }
+}
