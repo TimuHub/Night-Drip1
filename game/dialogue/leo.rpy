@@ -34,6 +34,37 @@ label dialogue_leo_day2:
         narrator "He doesn't elaborate. You could remember «work» or «coffee» and look later."
     return
 
+label dialogue_leo_day3:
+    scene bg cafe_night with Dissolve(0.35)
+    show leo neutral at nd_right_slide
+    if outcome.get("leo", "locked") == "worse":
+        narrator "Leo sits by the window, back turned. He orders, pays, leaves. The space between вырастает с каждой ночью."
+        return
+    if trust.get("leo", 0) >= 30 and knows_about.get("leo_sleep", False):
+        leo "You know that feeling when it’s finally quiet and you’re scared of it?"
+        menu:
+            "Yeah. Silence is loud.":
+                $ nd_set_trust("leo", 8)
+                show leo worried at nd_right_slide
+                leo "That’s why I come here. The noise is… kinder."
+            "You could try sleeping, radical idea.":
+                $ nd_set_trust("leo", -5)
+                leo "If it was that simple, I’d be home."
+                $ nd_after_dark_choice()
+            "Offer to close the cafe later so he can stay.":
+                $ nd_set_trust("leo", 10)
+                leo "Careful. I might get used to that."
+        return
+    leo "Same order. Same table. Different day."
+    menu:
+        "Ask if routine helps or hurts.":
+            $ nd_set_trust("leo", 4)
+            leo "Depends on the night. Today… it keeps me from thinking."
+        "Make small talk about coffee instead.":
+            $ nd_set_trust("leo", 2)
+            leo "At least you don’t burn it. Это уже плюс."
+    return
+
 # --- Заглушки: признание, бэд-энд ---
 label dialogue_leo_opens_up:
     # trust >= 35, leo_sleep known, не давили

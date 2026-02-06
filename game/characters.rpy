@@ -58,6 +58,12 @@ image bg street_night = "bg/street_rain.jpg"
 image bg cafe_rainy = "bg/cafe_night.jpg"
 image bg park_autumn = "bg/park_autumn.jpg"
 image bg studio = "bg/studio.jpg"
+image bg main_menu = "bg/main_menu_room.jpg"  # зацикленное видео/гиф можно сделать как видео-слой поверх этого фона
+
+# --- MAIN MENU VIDEO / LOGO PLACEHOLDERS ---
+# Когда положишь файл, используй, например: movies/main_menu_loop.webm (1920x1080, webm/vp9, зацикленный).
+image main_menu_video = Movie(size=(1920, 1080), play="movies/main_menu_loop.webm", loop=True)
+image logo_nightdrip = "gui/logo_nightdrip.png"
 
 # --- SPRITES (existing assets) ---
 # Sophia: happy, neutral, sad

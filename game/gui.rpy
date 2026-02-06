@@ -1,5 +1,6 @@
 # Night Drip — Pastel-goth GUI
-# Цвета: мята, лаванда, розовый + тёмный фон. Шрифт: положи VT323-Regular.ttf в gui/fonts/
+# Цвета: мята, лаванда, розовый + тёмный фон.
+# Шрифт: Paquito (Regular/Medium/Bold) — файлы лежат в gui/fonts/.
 
 init -1 python:
     nd_mint = "#81e6d9"
@@ -9,35 +10,32 @@ init -1 python:
     nd_darker = "#0d1117"
     nd_text = "#e2e8f0"
     nd_accent = nd_mint
-    # Шрифт: если есть gui/fonts/VT323-Regular.ttf — раскомментировать и использовать
-    nd_font = None  # "gui/fonts/VT323-Regular.ttf"
+    # Козий шрифт Paquito (см. assets скринов): используем одну семью в разных весах
+    nd_font_regular = "gui/fonts/Paquito-Regular.otf"
+    nd_font_medium = "gui/fonts/Paquito-Medium.otf"
+    nd_font_bold = "gui/fonts/Paquito-Bold.otf"
 
 init -1 style default:
     size 28
     color nd_text
     outlines [(2, nd_dark, 0, 0)]
-    if nd_font:
-        font nd_font
+    font nd_font_regular
 
 init -1 style narrator_text:
     size 26
     color "#cbd5e0"
     italic True
-    if nd_font:
-        font nd_font
+    font nd_font_regular
 
 init -1 style say_label:
     color nd_mint
-    bold True
     size 28
-    if nd_font:
-        font nd_font
+    font nd_font_bold
 
 init -1 style say_dialogue:
     color nd_text
     size 28
-    if nd_font:
-        font nd_font
+    font nd_font_regular
 
 init -1 style say_window:
     background "#1a202cee"
@@ -72,8 +70,7 @@ init -1 style choice_button_text:
     color nd_text
     hover_color "#1a202c"
     size 26
-    if nd_font:
-        font nd_font
+    font nd_font_medium
 
 init -1 style quick_button:
     background "#2d3748"
@@ -85,8 +82,7 @@ init -1 style quick_button_text:
     color nd_text
     hover_color nd_darker
     size 20
-    if nd_font:
-        font nd_font
+    font nd_font_medium
 
 init -1 style main_menu_frame:
     background "#1a202cee"
@@ -97,16 +93,13 @@ init -1 style main_menu_frame:
 init -1 style main_menu_title:
     color nd_mint
     size 72
-    bold True
     outlines [(3, nd_darker, 0, 0)]
-    if nd_font:
-        font nd_font
+    font nd_font_bold
 
 init -1 style main_menu_version:
     color "#718096"
     size 18
-    if nd_font:
-        font nd_font
+    font nd_font_regular
 
 init -1 style slider:
     xsize 400

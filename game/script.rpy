@@ -16,27 +16,32 @@ label after_phone:
     narrator "Ты выбегаешь под дождь. Город ещё спит. Неон в лужах — как масло."
     narrator "«Night Drip». Ночная кофейня. Твоё новое место. Или последнее."
     $ shift_time = "morning"
-    $ shift_count += 1
     jump shift_start
 
 # --- Начало смены: кто пришёл (по расписанию) ---
 label shift_start:
+    $ shift_count += 1
     scene bg cafe_rainy
     if day == 1 and shift_count == 1:
         jump first_shift_sophia
-    # День 2+: смена по циклу (утро → день → вечер → ночь), клиенты из schedule
+    # День 2+: смена по циклу (утро → день → вечер → ночь), клиенты из schedule.
+    # В одной смене можем обслужить несколько гостей подряд.
     $ shift_slots = ["morning", "day", "evening", "night"]
     $ shift_time = shift_slots[(shift_count - 1) % 4]
     $ todays_clients = schedule.get(shift_time, [])
-    $ picked = None
+
     python:
+        # Собираем список label'ов для текущего дня: dialogue_<id>_day<day>
+        store._today_queue = []
         for cid in todays_clients:
-            if renpy.has_label("dialogue_" + cid + "_day2"):
-                store.picked = cid
-                break
-    if picked:
-        $ dialogue_label = "dialogue_" + picked + "_day2"
-        call expression dialogue_label
+            lbl = "dialogue_%s_day%d" % (cid, day)
+            if renpy.has_label(lbl):
+                store._today_queue.append(lbl)
+
+    if _today_queue:
+        for lbl in _today_queue:
+            call expression lbl
+
     jump shift_end
 
 # --- Первая смена: София ---
@@ -132,10 +137,12 @@ label shift_end:
     $ current_browser_page = None
     $ remembered_keywords = list(set(remembered_keywords + ["art", "freelance", "work", "coffee"]))[:6]
     call screen browser_stalk
-    # После браузера — переход
-    if day >= 1 and shift_count >= 1:
+    # После браузера — переход: день 1 → день 2, затем конец демо
+    if day == 1:
+        $ day = 2
+        jump shift_start
+    else:
         jump demo_end
-    jump demo_end
 
 # --- MINIGAME: Coffee ---
 label minigame_coffee:

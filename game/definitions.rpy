@@ -53,6 +53,9 @@ default remembered_keywords = []
 # --- Сталкинг: какие инсайты уже видел (page_id или "keyword_character") ---
 default seen_stalking_pages = []
 
+# --- Сталкинг: явно «отмеченные» инсайты (REMEMBER) для правой колонки ---
+default remembered_insights = []
+
 # --- Сталкинг: флаги "знает_X_о_Y" (игрок видел страницу и может использовать знание) ---
 default knows_about = {
     "sophia_art": False,
